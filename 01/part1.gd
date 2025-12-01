@@ -14,19 +14,17 @@ func _init() -> void:
 	rotations.assign(f.get_as_text().split("\n", false))
 
 	for rot in rotations:
-		var diff: int = 0
 		if rot[0] == "L":
 			var val := rot.to_int()  #int(rot.trim_prefix("L"))
-			diff -= val
+			dialpos -= val
 		elif rot[0] == "R":
 			var val := rot.to_int()  #int(rot.trim_prefix("R"))
-			diff += val
+			dialpos += val
 
-		while diff != 0:
-			dialpos = wrapi(dialpos + sign(diff), dialmin, dialmax)
-			diff -= sign(diff)
-			if dialpos == 0:
-				count += 1
+		dialpos = wrapi(dialpos, dialmin, dialmax)
+
+		if dialpos == 0:
+			count += 1
 
 		printt(rot, dialpos)
 
